@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TrendScope | Velocity Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-fixed-variant": "#6ffbbe",
+              "primary-fixed-dim": "#454747",
+              "background": "#131313",
+              "on-primary-fixed-variant": "#e2e2e2",
+              "surface-variant": "#353535",
+              "tertiary-container": "#00a572",
+              "surface-container-high": "#2a2a2a",
+              "outline": "#919191",
+              "inverse-surface": "#e2e2e2",
+              "on-primary-container": "#000000",
+              "surface-container-highest": "#353535",
+              "surface-bright": "#393939",
+              "on-tertiary-fixed": "#ffffff",
+              "surface-dim": "#131313",
+              "secondary": "#c8c6c5",
+              "surface-tint": "#c6c6c7",
+              "on-secondary-container": "#e4e2e1",
+              "on-surface": "#e2e2e2",
+              "secondary-fixed": "#c8c6c5",
+              "tertiary-fixed-dim": "#005236",
+              "tertiary": "#6ffbbe",
+              "surface-container": "#1f1f1f",
+              "tertiary-fixed": "#006c49",
+              "on-error": "#690005",
+              "primary-fixed": "#5d5f5f",
+              "inverse-primary": "#5d5f5f",
+              "surface": "#131313",
+              "secondary-fixed-dim": "#adabaa",
+              "on-surface-variant": "#c6c6c6",
+              "on-secondary-fixed": "#1b1c1c",
+              "secondary-container": "#474746",
+              "on-background": "#e2e2e2",
+              "on-secondary-fixed-variant": "#3c3b3b",
+              "on-tertiary": "#002113",
+              "error-container": "#93000a",
+              "on-primary": "#1a1c1c",
+              "primary-container": "#d4d4d4",
+              "surface-container-lowest": "#0e0e0e",
+              "error": "#ffb4ab",
+              "on-error-container": "#ffdad6",
+              "on-secondary": "#1b1c1c",
+              "surface-container-low": "#1b1b1b",
+              "outline-variant": "#474747",
+              "on-primary-fixed": "#ffffff",
+              "primary": "#ffffff",
+              "inverse-on-surface": "#303030",
+              "on-tertiary-container": "#000000"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #131313; color: #e2e2e2; }
+        .font-label { font-family: 'Space Grotesk', sans-serif; }
+        .glass-panel { backdrop-filter: blur(12px); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20; vertical-align: middle; }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-tertiary selection:text-on-tertiary">
+<!-- TopAppBar Execution -->
+<header class="fixed top-0 w-full z-50 bg-[#1F1F1F]/80 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+<div class="flex justify-between items-center w-full px-6 h-16">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black tracking-tighter text-white">TrendScope</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-white border-b-2 border-white pb-1 font-bold font-label text-xs uppercase tracking-wider" href="#">Intelligence Hub</a>
+<a class="text-[#919191] hover:text-[#E2E2E2] transition-colors font-label text-xs uppercase tracking-wider" href="#">Emerging Tech</a>
+<a class="text-[#919191] hover:text-[#E2E2E2] transition-colors font-label text-xs uppercase tracking-wider" href="#">Market Signals</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-outline material-symbols-outlined">search</span>
+<input class="bg-surface-container-lowest border-outline-variant/20 rounded-xl pl-10 pr-4 py-1.5 text-sm focus:ring-1 focus:ring-primary focus:border-primary w-64 transition-all" placeholder="Live filter trends..." type="text"/>
+</div>
+<button class="p-2 text-outline hover:bg-[#393939] rounded-md transition-all duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-outline hover:bg-[#393939] rounded-md transition-all duration-200">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant/30">
+<img alt="User Research Profile" data-alt="User profile avatar placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPr7A8Tq798HiMrAOpvflK9-mrZa1tl8gXVzCh1u7S_nnmeGFYdgugWbz2Pg4pzhro7Ju5y1GXOZIfJ4LFteQnX6DP33oIv9mFu6-PCbzFDo2-nRSxT6ysL-BWG5BivRRcY6E3I_FwglfoMzydDZnhCLrb4iUZNzX8ol1W7N92hgJ2_ChxGNbmMXVdfSrWVNvrQ5f7_5mUFt-agMXGBhUTXkpLiXmTxG0kLQfgO_VwA4IcoRWE5j_2ZbH-uXCObaS6fdVzWp45NPo"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar Execution -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-[#1B1B1B] border-r border-[#474747]/15 hidden xl:block">
+<div class="flex flex-col py-6 px-4 gap-2">
+<div class="mb-6 px-4">
+<p class="text-xs font-label text-outline uppercase tracking-widest mb-1">Project</p>
+<h3 class="text-white font-bold">Research Terminal</h3>
+<p class="text-[10px] text-tertiary font-label">v4.2.0 Active</p>
+</div>
+<a class="flex items-center gap-3 px-4 py-3 bg-[#2A2A2A] text-white rounded-lg relative after:content-[''] after:absolute after:left-0 after:w-1 after:h-4 after:bg-[#E2E2E2] transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-label font-medium text-sm">Intelligence Hub</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#919191] hover:text-[#E2E2E2] hover:bg-[#1F1F1F] transition-all duration-200 hover:translate-x-1 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+<span class="font-label font-medium text-sm">Emerging Tech</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#919191] hover:text-[#E2E2E2] hover:bg-[#1F1F1F] transition-all duration-200 hover:translate-x-1 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-label font-medium text-sm">Market Signals</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#919191] hover:text-[#E2E2E2] hover:bg-[#1F1F1F] transition-all duration-200 hover:translate-x-1 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label font-medium text-sm">Archive</span>
+</a>
+<div class="mt-auto flex flex-col gap-1">
+<button class="w-full py-2 px-4 bg-primary text-on-primary rounded-md font-label text-sm font-bold mb-4 hover:bg-opacity-90 transition-all">
+                    Export Dataset
+                </button>
+<a class="flex items-center gap-3 px-4 py-2 text-[#919191] hover:text-[#E2E2E2] text-xs font-label" href="#">
+<span class="material-symbols-outlined text-sm">help_outline</span>
+                    Documentation
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-[#919191] hover:text-[#E2E2E2] text-xs font-label" href="#">
+<span class="material-symbols-outlined text-sm">dns</span>
+                    System Status
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-12 px-6 xl:ml-64 flex gap-8">
+<!-- Center Grid (75%) -->
+<div class="w-full lg:w-3/4">
+<!-- Control Bar Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<h1 class="text-4xl font-headline font-black tracking-tight text-white mb-2">Trend Velocity</h1>
+<p class="text-on-surface-variant font-label text-sm">Real-time analysis of global intelligence vectors</p>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-low p-1 rounded-xl border border-outline-variant/10">
+<button class="px-4 py-1.5 rounded-lg bg-surface-container-high text-white text-xs font-label font-bold transition-all">24h</button>
+<button class="px-4 py-1.5 rounded-lg text-outline hover:text-on-surface text-xs font-label font-medium transition-all">7d</button>
+<button class="px-4 py-1.5 rounded-lg text-outline hover:text-on-surface text-xs font-label font-medium transition-all">30d</button>
+</div>
+</div>
+<!-- Masonry Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-6">
+<!-- Trend Card 1: Rising -->
+<div class="group bg-surface-container-high hover:bg-surface-bright rounded-xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)] border border-outline-variant/5">
+<div class="flex justify-between items-start mb-4">
+<span class="px-3 py-1 bg-tertiary-container/20 text-tertiary rounded-full text-[10px] font-label font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span> RISING
+                        </span>
+<span class="text-xs font-label text-outline">12m ago</span>
+</div>
+<h3 class="text-xl font-headline font-bold text-white mb-2 group-hover:text-tertiary transition-colors">Neural Symbiosis</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">Advancements in low-latency BCI interfaces are accelerating cross-domain biological neural integration.</p>
+<div class="mb-6 h-12 flex items-end gap-1">
+<!-- Mock Sparkline -->
+<div class="flex-1 bg-tertiary/20 h-4 rounded-t-sm"></div>
+<div class="flex-1 bg-tertiary/30 h-6 rounded-t-sm"></div>
+<div class="flex-1 bg-tertiary/40 h-5 rounded-t-sm"></div>
+<div class="flex-1 bg-tertiary/50 h-8 rounded-t-sm"></div>
+<div class="flex-1 bg-tertiary/70 h-10 rounded-t-sm"></div>
+<div class="flex-1 bg-tertiary h-12 rounded-t-sm"></div>
+</div>
+<div class="flex items-center justify-between mb-6">
+<div class="flex flex-col">
+<span class="text-2xl font-headline font-black text-white">+84%</span>
+<span class="text-[10px] font-label text-outline uppercase">Velocity</span>
+</div>
+<div class="flex flex-col items-end text-right">
+<span class="text-lg font-headline font-bold text-white">1,242</span>
+<span class="text-[10px] font-label text-outline uppercase">Articles</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 pt-4 border-t border-outline-variant/10">
+<span class="px-2 py-1 bg-surface-container-lowest rounded text-[10px] font-label text-on-surface-variant">Bio-AI</span>
+<span class="px-2 py-1 bg-surface-container-lowest rounded text-[10px] font-label text-on-surface-variant">Neuralink</span>
+<span class="px-2 py-1 bg-surface-container-lowest rounded text-[10px] font-label text-on-surface-variant">BCI</span>
+</div>
+</div>
+<!-- Trend Card 2: Fading -->
+<div class="group bg-surface-container-high hover:bg-surface-bright rounded-xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)] border border-outline-variant/5">
+<div class="flex justify-between items-start mb-4">
+<span class="px-3 py-1 bg-error-container/20 text-error rounded-full text-[10px] font-label font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_down</span> FADING
+                        </span>
+<span class="text-xs font-label text-outline">2h ago</span>
+</div>
+<h3 class="text-xl font-headline font-bold text-white mb-2 group-hover:text-error transition-colors">Generative Hype</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">Market saturation of wrapper-based startups is leading to a consolidation phase in the consumer AI sector.</p>
+<div class="mb-6 h-12 flex items-end gap-1">
+<!-- Mock Sparkline -->
+<div class="flex-1 bg-error h-12 rounded-t-sm"></div>
+<div class="flex-1 bg-error/70 h-10 rounded-t-sm"></div>
+<div class="flex-1 bg-error/50 h-6 rounded-t-sm"></div>
+<div class="flex-1 bg-error/40 h-8 rounded-t-sm"></div>
+<div class="flex-1 bg-error/20 h-4 rounded-t-sm"></div>
+<div class="flex-1 bg-error/10 h-2 rounded-t-sm"></div>
+</div>
+<div class="flex items-center justify-between mb-6">
+<div class="flex flex-col">
+<span class="text-2xl font-headline font-black text-white">-31%</span>
+<span class="text-[10px] font-label text-outline uppercase">Velocity</span>
+</div>
+<div class="flex flex-col items-end text-right">
+<span class="text-lg font-headline font-bold text-white">4,892</span>
+<span class="text-[10px] font-label text-outline uppercase">Articles</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 pt-4 border-t border-outline-variant/10">
+<span class="px-2 py-1 bg-surface-container-lowest rounded text-[10px] font-label text-on-surface-variant">LLMs</span>
+<span class="px-2 py-1 bg-surface-container-lowest rounded text-[10px] font-label text-on-surface-variant">SaaS</span>
+<span class="px-2 py-1 bg-surface-container-lowest rounded text-[10px] font-label text-on-surface-variant">VC</span>
+</div>
+</div>
+<!-- Trend Card 3: Stable -->
+<div class="group bg-surface-container-high hover:bg-surface-bright rounded-xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)] border border-outline-variant/5">
+<div class="flex justify-between items-start mb-4">
+<span class="px-3 py-1 bg-secondary-container/30 text-secondary rounded-full text-[10px] font-label font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">remove</span> STABLE
+                        </span>
+<span class="text-xs font-label text-outline">4h ago</span>
+</div>
+<h3 class="text-xl font-headline font-bold text-white mb-2 group-hover:text-primary transition-colors">Quantum Ethics</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">Continued discourse around post-quantum cryptography standards and sovereign encryption rights.</p>
+<div class="mb-6 h-12 flex items-end gap-1">
+<div class="flex-1 bg-outline/20 h-6 rounded-t-sm"></div>
+<div class="flex-1 bg-outline/20 h-7 rounded-t-sm"></div>
+<div class="flex-1 bg-outline/20 h-6 rounded-t-sm"></div>
+<div class="flex-1 bg-outline/20 h-6 rounded-t-sm"></div>
+<div class="flex-1 bg-outline/20 h-7 rounded-t-sm"></div>
+<div class="flex-1 bg-outline/20 h-6 rounded-t-sm"></div>
+</div>
+<div class="flex items-center justify-between mb-6">
+<div class="flex flex-col">
+<span class="text-2xl font-headline font-black text-white">+2%</span>
+<span class="text-[10px] font-label text-outline uppercase">Velocity</span>
+</div>
+<div class="flex flex-col items-end text-right">
+<span class="text-lg font-headline font-bold text-white">823</span>
+<span class="text-[10px] font-label text-outline uppercase">Articles</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 pt-4 border-t border-outline-variant/10">
+<span class="px-2 py-1 bg-surface-container-lowest rounded text-[10px] font-label text-on-surface-variant">Security</span>
+<span class="px-2 py-1 bg-surface-container-lowest rounded text-[10px] font-label text-on-surface-variant">Crypto</span>
+</div>
+</div>
+<!-- Additional Masonry Elements -->
+<div class="md:col-span-2 bg-surface-container-lowest border border-outline-variant/20 rounded-2xl p-8 flex flex-col items-center justify-center text-center overflow-hidden relative">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-tertiary to-transparent"></div>
+</div>
+<span class="material-symbols-outlined text-tertiary text-4xl mb-4">auto_awesome</span>
+<h4 class="text-2xl font-headline font-bold text-white mb-2">Deep Intelligence Synthesis</h4>
+<p class="text-outline max-w-md text-sm mb-6">Our algorithms just identified a potential convergence between "Edge Computing" and "Climate Informatics".</p>
+<button class="bg-surface-container-high px-6 py-2 rounded-lg font-label text-xs font-bold text-white hover:bg-surface-bright transition-all border border-outline-variant/20">Analyze Convergence</button>
+</div>
+<div class="group bg-surface-container-high hover:bg-surface-bright rounded-xl p-6 transition-all duration-300 border border-outline-variant/5">
+<div class="flex justify-between items-start mb-4">
+<span class="px-3 py-1 bg-tertiary-container/20 text-tertiary rounded-full text-[10px] font-label font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span> RISING
+                        </span>
+<span class="text-xs font-label text-outline">5h ago</span>
+</div>
+<h3 class="text-xl font-headline font-bold text-white mb-2">Liquid Robotics</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">Soft actuators and fluidic logic are disrupting traditional rigid robotics in medical surgery.</p>
+<div class="flex items-center justify-between">
+<span class="text-2xl font-headline font-black text-white">+42%</span>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-surface-container-lowest border border-outline-variant/30 flex items-center justify-center text-[10px]">🔬</div>
+<div class="w-6 h-6 rounded-full bg-surface-container-lowest border border-outline-variant/30 flex items-center justify-center text-[10px]">🤖</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Sidebar (25%) -->
+<aside class="hidden lg:flex w-1/4 flex-col gap-6">
+<div class="bg-surface-container-low rounded-2xl p-6 border border-outline-variant/10">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<h2 class="text-lg font-headline font-bold text-white">Fastest Rising</h2>
+</div>
+<div class="flex flex-col gap-1">
+<!-- Sidebar Item 1 -->
+<div class="flex items-center justify-between p-3 rounded-xl hover:bg-surface-container-high transition-all cursor-pointer group">
+<div class="flex flex-col">
+<span class="text-sm font-label font-medium text-white group-hover:text-tertiary">Bio-Synthetics</span>
+<span class="text-[10px] text-outline">Healthcare Cluster</span>
+</div>
+<div class="flex items-center gap-1 text-tertiary font-label font-bold">
+<span class="text-sm">+142%</span>
+<span class="material-symbols-outlined text-sm">arrow_outward</span>
+</div>
+</div>
+<!-- Sidebar Item 2 -->
+<div class="flex items-center justify-between p-3 rounded-xl hover:bg-surface-container-high transition-all cursor-pointer group">
+<div class="flex flex-col">
+<span class="text-sm font-label font-medium text-white group-hover:text-tertiary">Grid Decarbonization</span>
+<span class="text-[10px] text-outline">Energy Markets</span>
+</div>
+<div class="flex items-center gap-1 text-tertiary font-label font-bold">
+<span class="text-sm">+98%</span>
+<span class="material-symbols-outlined text-sm">arrow_outward</span>
+</div>
+</div>
+<!-- Sidebar Item 3 -->
+<div class="flex items-center justify-between p-3 rounded-xl hover:bg-surface-container-high transition-all cursor-pointer group">
+<div class="flex flex-col">
+<span class="text-sm font-label font-medium text-white group-hover:text-tertiary">Hyper-Sovereignty</span>
+<span class="text-[10px] text-outline">Geopolitics</span>
+</div>
+<div class="flex items-center gap-1 text-tertiary font-label font-bold">
+<span class="text-sm">+76%</span>
+<span class="material-symbols-outlined text-sm">arrow_outward</span>
+</div>
+</div>
+<!-- Sidebar Item 4 -->
+<div class="flex items-center justify-between p-3 rounded-xl hover:bg-surface-container-high transition-all cursor-pointer group">
+<div class="flex flex-col">
+<span class="text-sm font-label font-medium text-white group-hover:text-tertiary">Neuromorphic Chips</span>
+<span class="text-[10px] text-outline">Semiconductors</span>
+</div>
+<div class="flex items-center gap-1 text-tertiary font-label font-bold">
+<span class="text-sm">+65%</span>
+<span class="material-symbols-outlined text-sm">arrow_outward</span>
+</div>
+</div>
+<!-- Sidebar Item 5 -->
+<div class="flex items-center justify-between p-3 rounded-xl hover:bg-surface-container-high transition-all cursor-pointer group">
+<div class="flex flex-col">
+<span class="text-sm font-label font-medium text-white group-hover:text-tertiary">Privacy Layers</span>
+<span class="text-[10px] text-outline">FinTech</span>
+</div>
+<div class="flex items-center gap-1 text-tertiary font-label font-bold">
+<span class="text-sm">+42%</span>
+<span class="material-symbols-outlined text-sm">arrow_outward</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 border border-outline-variant/30 rounded-lg text-xs font-label text-outline hover:text-white hover:bg-surface-container-highest transition-all">
+                    View Full Leaderboard
+                </button>
+</div>
+<div class="bg-surface-container-low rounded-2xl p-6 border border-outline-variant/10 overflow-hidden relative">
+<div class="relative z-10">
+<h3 class="text-white font-headline font-bold mb-2">Market Sentiment</h3>
+<p class="text-xs text-outline mb-4">Aggregated data from 1.4M sources shows high confidence in Bioinformatics this week.</p>
+<div class="w-full bg-surface-container-lowest h-2 rounded-full mb-2 overflow-hidden">
+<div class="h-full bg-tertiary w-[72%]"></div>
+</div>
+<div class="flex justify-between text-[10px] font-label uppercase text-outline">
+<span>Bullish</span>
+<span>Bearish</span>
+</div>
+</div>
+</div>
+</aside>
+</main>
+<!-- Contextual FAB - Only for Home/Dashboard -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-white text-black rounded-full shadow-2xl flex items-center justify-center group transition-all hover:scale-110 active:scale-95 z-50">
+<span class="material-symbols-outlined text-3xl">add</span>
+<span class="absolute right-16 bg-white text-black px-4 py-2 rounded-lg text-sm font-bold opacity-0 group-hover:opacity-100 transition-all pointer-events-none whitespace-nowrap shadow-xl">New Signal Scan</span>
+</button>
+</body></html>
